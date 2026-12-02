@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 314" role="img" aria-labelledby="title description">
+  <title id="title">PDF 结构化提取流程</title>
+  <desc id="description">PDFium 打开文档。每页选择原生字符或 OCR，同页可运行 TATR 识别表格。把文字和表格装订成 Markdown 或归一化 JSON。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; text-anchor: middle; }
+    .label { font-size: 13px; font-weight: 600; }
+    .detail { font-size: 11px; }
+    .connector { fill: none; stroke: #64748b; stroke-width: 1.2; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8L2 4Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <g class="connector" marker-end="url(#arrow)">
+    <path d="M246 72C246 81 124 71 124 84"/>
+    <path d="M350 72L350 84"/>
+    <path d="M454 72C454 81 576 71 576 84"/>
+    <path d="M124 154C124 163 246 153 246 166"/>
+    <path d="M350 154L350 166"/>
+    <path d="M576 154C576 163 454 153 454 166"/>
+    <path d="M350 224L350 236"/>
+  </g>
+  <rect x="228" y="25" width="244" height="42" rx="7" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="350" y="51" class="label" fill="#1e40af">PDFium 打开 PDF</text>
+  <rect x="24" y="95" width="200" height="54" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="124" y="118" class="label" fill="#92400e">提取原生字符</text>
+  <text x="124" y="135" class="detail" fill="#92400e">有可用文字层时</text>
+  <rect x="250" y="95" width="200" height="54" rx="7" fill="#f3e8ff" stroke="#a855f7"/>
+  <text x="350" y="118" class="label" fill="#6b21a8">渲染页面并运行 PP-OCR</text>
+  <text x="350" y="135" class="detail" fill="#6b21a8">扫描页或指定 OCR 时</text>
+  <rect x="476" y="95" width="200" height="54" rx="7" fill="#f3e8ff" stroke="#a855f7"/>
+  <text x="576" y="118" class="label" fill="#6b21a8">TATR 检测表格与行列</text>
+  <text x="576" y="135" class="detail" fill="#6b21a8">开启表格检测时</text>
+  <rect x="228" y="177" width="244" height="42" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="350" y="203" class="label" fill="#92400e">按页面坐标装订正文与单元格</text>
+  <rect x="228" y="247" width="244" height="42" rx="7" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="350" y="273" class="label" fill="#166534">Markdown 或归一化 JSON</text>
+</svg>

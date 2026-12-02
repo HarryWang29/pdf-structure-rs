@@ -1,0 +1,39 @@
+[package]
+name = "pdf-structure-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/HarryWang29/pdf-structure-rs"
+description = "Extract PDF text and tables as Markdown or JSON"
+
+[[bin]]
+name = "pdf-structure"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+dirs = "6"
+flate2 = "1"
+ort = { version = "=2.0.0-rc.10", default-features = false, features = ["std", "tracing", "download-binaries", "copy-dylibs"] }
+pdfium-render = { version = "0.8.37", default-features = false, features = ["pdfium_7543", "thread_safe", "sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tar = "0.4"
+tempfile = "3"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[lints.clippy]
+doc_markdown = "warn"
+ignored_unit_patterns = "warn"
+undocumented_unsafe_blocks = "warn"
+unreadable_literal = "warn"
+unwrap_used = "warn"
