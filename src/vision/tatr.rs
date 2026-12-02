@@ -76,7 +76,7 @@ fn forward(session: &mut Session, image: RgbView<'_>, threshold: f32) -> Result<
     let [width, height] = scaled_dimensions([image.width, image.height]);
     let pixels = image.resize_to_chw([width, height], [INPUT_EDGE, INPUT_EDGE], imagenet);
     let mut mask = vec![0_i64; INPUT_EDGE * INPUT_EDGE];
-    for row in mask.chunks_exact_mut(INPUT_EDGE).take(height) {
+    for row in mask.as_chunks_mut::<INPUT_EDGE>().0.iter_mut().take(height) {
         row[..width].fill(1);
     }
     let pixels = Tensor::from_array(([1, 3, INPUT_EDGE, INPUT_EDGE], pixels))?;
@@ -119,13 +119,7 @@ fn postprocess(
     threshold: f32,
 ) -> Vec<Prediction> {
     let mut predictions = Vec::new();
-    for (scores, coordinates) in logits.chunks_exact(classes).zip(boxes.chunks_exact(4)) {
-        let [cx, cy, w, h] = [
-            coordinates[0],
-            coordinates[1],
-            coordinates[2],
-            coordinates[3],
-        ];
+    for (scores, &[cx, cy, w, h]) in logits.chunks_exact(classes).zip(boxes.as_chunks::<4>().0) {
         // TATR boxes are normalized to the valid image area, excluding the padded pixels.
         let bbox = BBox::new(
             (cx - w * 0.5) * width,
